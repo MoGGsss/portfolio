@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-950 text-slate-300 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .section-heading {
+    @apply text-2xl sm:text-3xl font-bold text-white mb-8 sm:mb-12 flex items-center gap-3 sm:gap-4;
+  }
+
+  .section-number {
+    @apply text-cyan-400 font-mono text-lg sm:text-xl;
+  }
+
+  .section-line {
+    @apply h-px bg-slate-700 flex-1 ml-4;
+  }
+
+  .glass-card {
+    @apply bg-slate-800/50 rounded-2xl border border-slate-700/80
+      hover:border-cyan-500/40 transition-all duration-300
+      hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/5;
+  }
+
+  .tag-pill {
+    @apply text-xs font-mono text-cyan-400 bg-cyan-400/10 px-3 py-1 rounded-full
+      border border-cyan-400/20 bg-[length:200%_auto]
+      bg-gradient-to-r from-cyan-400/10 via-cyan-400/20 to-cyan-400/10;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-slate-400 hover:text-cyan-400 transition-colors;
+  }
+
+  .nav-link.active {
+    @apply text-cyan-400;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-0.5 bg-cyan-400 rounded-full;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-600;
+}
+
+::selection {
+  @apply bg-cyan-500/30 text-cyan-200;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-300 bg-clip-text text-transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
